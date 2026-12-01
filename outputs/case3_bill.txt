@@ -1,0 +1,10 @@
+Shree Ganesh Diagnostics, Kanpur
+BILL CASE3-20261202
+Patient: रामप्रसाद वर्मा
+Collection: 2026-12-02 09:00
+  LAB-CBC        Complete Blood Count (CBC)               Rs    300
+  LAB-URINE      Urine Routine and Microscopy             Rs    150
+  TOTAL                                                   Rs    450
+Payment: not_received  UPI ref: -
+Prep: early morning sample
+Status: ready_for_approval (money confirmed by front desk before close)

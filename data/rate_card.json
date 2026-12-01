@@ -1,0 +1,19 @@
+[
+ {"code":"LAB-FBS","name":"Fasting Blood Sugar (FBS)","price":80,"aliases":["glucose fasting","sugar fasting","khali pet sugar","खाली पेट शुगर","fasting sugar","FBS"],"prep":"10-12 hours fasting","referral_required":false},
+ {"code":"LAB-PPBS","name":"Post Prandial Blood Sugar (PPBS)","price":80,"aliases":["sugar after food","khane ke baad sugar","खाने के बाद शुगर","PP sugar","PPBS"],"prep":"2 hours after meal","referral_required":false},
+ {"code":"LAB-HBA1C","name":"Glycated Haemoglobin (HbA1c)","price":450,"aliases":["HbA1c","3 month sugar","teen mahine ki sugar","average sugar"],"prep":"none","referral_required":false},
+ {"code":"LAB-CBC","name":"Complete Blood Count (CBC)","price":300,"aliases":["CBC","blood count","khoon ki jaanch","खून की जांच","haemogram","hemoglobin test"],"prep":"none","referral_required":false},
+ {"code":"LAB-LIPID","name":"Lipid Profile","price":600,"aliases":["cholesterol test","lipid","कोलेस्ट्रॉल","cholesterol"],"prep":"10-12 hours fasting","referral_required":false},
+ {"code":"LAB-TSH","name":"Thyroid Stimulating Hormone (TSH)","price":350,"aliases":["thyroid","TSH","थायराइड","thyroid test"],"prep":"none","referral_required":false},
+ {"code":"LAB-T3T4","name":"Thyroid Profile (T3, T4, TSH)","price":550,"aliases":["thyroid profile","T3 T4 TSH","full thyroid"],"prep":"none","referral_required":false},
+ {"code":"LAB-LFT","name":"Liver Function Test (LFT)","price":700,"aliases":["LFT","liver test","लिवर की जांच","jigar ki jaanch"],"prep":"none","referral_required":false},
+ {"code":"LAB-KFT","name":"Kidney Function Test (KFT)","price":650,"aliases":["KFT","RFT","kidney test","किडनी की जांच","creatinine urea"],"prep":"none","referral_required":false},
+ {"code":"LAB-URINE","name":"Urine Routine and Microscopy","price":150,"aliases":["urine test","peshab ki jaanch","पेशाब की जांच","urine R/M"],"prep":"early morning sample","referral_required":false},
+ {"code":"LAB-VITD","name":"Vitamin D (25-OH)","price":1200,"aliases":["vitamin D","vit D","विटामिन डी"],"prep":"none","referral_required":false},
+ {"code":"LAB-B12","name":"Vitamin B12","price":900,"aliases":["B12","vitamin B12","विटामिन बी12"],"prep":"none","referral_required":false},
+ {"code":"LAB-DENGUE","name":"Dengue NS1 Antigen","price":600,"aliases":["dengue","dengue test","डेंगू"],"prep":"none","referral_required":false},
+ {"code":"LAB-WIDAL","name":"Widal Test (Typhoid)","price":250,"aliases":["typhoid test","widal","टाइफाइड"],"prep":"none","referral_required":false},
+ {"code":"RAD-MRI-BRAIN","name":"MRI Brain (Plain)","price":5500,"aliases":["MRI brain","sir ka MRI","सिर का एमआरआई","brain MRI"],"prep":"remove metal objects","referral_required":true},
+ {"code":"RAD-CT-ABD","name":"CT Scan Abdomen","price":4000,"aliases":["CT abdomen","pet ka CT scan","पेट का सीटी स्कैन"],"prep":"4 hours fasting","referral_required":true},
+ {"code":"LAB-HIV","name":"HIV 1 and 2 Antibody","price":500,"aliases":["HIV test"],"prep":"pre-test counselling and consent","referral_required":true}
+]

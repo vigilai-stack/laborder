@@ -1,0 +1,11 @@
+Shree Ganesh Diagnostics, Kanpur
+BILL CASE2-20261202
+Patient: Rajesh Kumar
+Collection: 2026-12-02 07:30
+  LAB-CBC        Complete Blood Count (CBC)               Rs    300
+  LAB-LIPID      Lipid Profile                            Rs    600
+  LAB-HBA1C      Glycated Haemoglobin (HbA1c)             Rs    450
+  TOTAL                                                   Rs   1350
+Payment: not_received  UPI ref: -
+Prep: 10-12 hours fasting
+Status: ready_for_approval (money confirmed by front desk before close)

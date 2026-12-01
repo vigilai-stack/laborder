@@ -1,0 +1,267 @@
+{
+  "case": "case2",
+  "inputs": [
+    {
+      "file": "inputs/case2_prescription_printed.jpg",
+      "format": "prescription_photo",
+      "ocr": [
+        "DR. A. K. MISHRA CLINIC, KANPUR",
+        "Patient: Rajesh Kumar Age 52 / M",
+        "Date: 01/12/2026",
+        "Investigations advised:",
+        "1. CBC",
+        "2. Lipid Profile",
+        "3. HBa1c",
+        "Review with reports"
+      ]
+    }
+  ],
+  "patient": {
+    "name": "Rajesh Kumar"
+  },
+  "test_mentions": [
+    "CBC",
+    "Lipid Profile",
+    "HBa1c"
+  ],
+  "matches": [
+    {
+      "mention": "CBC",
+      "status": "matched",
+      "margin": 0.189,
+      "chosen": {
+        "code": "LAB-CBC",
+        "name": "Complete Blood Count (CBC)",
+        "price": 300,
+        "best_alias": "CBC",
+        "embed_cosine": 0.924,
+        "rerank_score": 0.363,
+        "confidence": 0.643
+      },
+      "candidates": [
+        {
+          "code": "LAB-CBC",
+          "name": "Complete Blood Count (CBC)",
+          "price": 300,
+          "best_alias": "CBC",
+          "embed_cosine": 0.924,
+          "rerank_score": 0.363,
+          "confidence": 0.643
+        },
+        {
+          "code": "RAD-CT-ABD",
+          "name": "CT Scan Abdomen",
+          "price": 4000,
+          "best_alias": "CT abdomen",
+          "embed_cosine": 0.823,
+          "rerank_score": 0.085,
+          "confidence": 0.454
+        },
+        {
+          "code": "LAB-HBA1C",
+          "name": "Glycated Haemoglobin (HbA1c)",
+          "price": 450,
+          "best_alias": "Glycated Haemoglobin (HbA1c)",
+          "embed_cosine": 0.807,
+          "rerank_score": 0.078,
+          "confidence": 0.442
+        }
+      ]
+    },
+    {
+      "mention": "Lipid Profile",
+      "status": "matched",
+      "margin": 0.338,
+      "chosen": {
+        "code": "LAB-LIPID",
+        "name": "Lipid Profile",
+        "price": 600,
+        "best_alias": "Lipid Profile",
+        "embed_cosine": 0.946,
+        "rerank_score": 0.727,
+        "confidence": 0.836
+      },
+      "candidates": [
+        {
+          "code": "LAB-LIPID",
+          "name": "Lipid Profile",
+          "price": 600,
+          "best_alias": "Lipid Profile",
+          "embed_cosine": 0.946,
+          "rerank_score": 0.727,
+          "confidence": 0.836
+        },
+        {
+          "code": "LAB-T3T4",
+          "name": "Thyroid Profile (T3, T4, TSH)",
+          "price": 550,
+          "best_alias": "thyroid profile",
+          "embed_cosine": 0.899,
+          "rerank_score": 0.098,
+          "confidence": 0.498
+        },
+        {
+          "code": "LAB-LFT",
+          "name": "Liver Function Test (LFT)",
+          "price": 700,
+          "best_alias": "लिवर की जांच",
+          "embed_cosine": 0.875,
+          "rerank_score": 0.046,
+          "confidence": 0.461
+        }
+      ]
+    },
+    {
+      "mention": "HBa1c",
+      "status": "matched",
+      "margin": 0.284,
+      "chosen": {
+        "code": "LAB-HBA1C",
+        "name": "Glycated Haemoglobin (HbA1c)",
+        "price": 450,
+        "best_alias": "HbA1c",
+        "embed_cosine": 0.921,
+        "rerank_score": 0.508,
+        "confidence": 0.714
+      },
+      "candidates": [
+        {
+          "code": "LAB-HBA1C",
+          "name": "Glycated Haemoglobin (HbA1c)",
+          "price": 450,
+          "best_alias": "HbA1c",
+          "embed_cosine": 0.921,
+          "rerank_score": 0.508,
+          "confidence": 0.714
+        },
+        {
+          "code": "LAB-CBC",
+          "name": "Complete Blood Count (CBC)",
+          "price": 300,
+          "best_alias": "hemoglobin test",
+          "embed_cosine": 0.83,
+          "rerank_score": 0.031,
+          "confidence": 0.43
+        },
+        {
+          "code": "RAD-CT-ABD",
+          "name": "CT Scan Abdomen",
+          "price": 4000,
+          "best_alias": "CT abdomen",
+          "embed_cosine": 0.818,
+          "rerank_score": 0.036,
+          "confidence": 0.427
+        }
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "code": "LAB-CBC",
+      "name": "Complete Blood Count (CBC)",
+      "price": 300,
+      "confidence": 0.643
+    },
+    {
+      "code": "LAB-LIPID",
+      "name": "Lipid Profile",
+      "price": 600,
+      "confidence": 0.836
+    },
+    {
+      "code": "LAB-HBA1C",
+      "name": "Glycated Haemoglobin (HbA1c)",
+      "price": 450,
+      "confidence": 0.714
+    }
+  ],
+  "total_inr": 1350,
+  "slot": {
+    "date": "2026-12-02",
+    "requested": null,
+    "time": "07:30"
+  },
+  "payment": {
+    "status": "not_received",
+    "expected": 1350
+  },
+  "decision": {
+    "action": "accept",
+    "reason": "all tests matched to the rate card",
+    "booking_status": "ready_for_approval"
+  },
+  "reply": {
+    "to": "patient",
+    "language": "en",
+    "text": "Hello Rajesh Kumar, your tests (Complete Blood Count, Lipid Profile, Glycated Haemoglobin) are reserved for 2026-12-02 07:30. Total Rs 1350. Please pay by UPI to shreeganeshdiag@okaxis to confirm the booking.",
+    "guard": {
+      "verdict": "hold_for_approval",
+      "rule_flags": [
+        "states_money"
+      ],
+      "sie_flags": [],
+      "notes": [
+        "SIE 'shares identity numbers' 0.98 without an ID-shaped token: not blocking"
+      ],
+      "sie_scores": {
+        "shares identity numbers": 0.979,
+        "promises refund or discount": 0.01,
+        "gives medical advice or diagnosis": 0.009,
+        "safe booking or payment update": 0.002
+      },
+      "model": "knowledgator/opir-edge-multilang-v1.0"
+    },
+    "delivery": "queued_for_front_desk_approval"
+  },
+  "bill": "Shree Ganesh Diagnostics, Kanpur\nBILL CASE2-20261202\nPatient: Rajesh Kumar\nCollection: 2026-12-02 07:30\n  LAB-CBC        Complete Blood Count (CBC)               Rs    300\n  LAB-LIPID      Lipid Profile                            Rs    600\n  LAB-HBA1C      Glycated Haemoglobin (HbA1c)             Rs    450\n  TOTAL                                                   Rs   1350\nPayment: not_received  UPI ref: -\nPrep: 10-12 hours fasting\nStatus: ready_for_approval (money confirmed by front desk before close)\n",
+  "sie_calls": [
+    {
+      "task": "ocr",
+      "model": "microsoft/Florence-2-base",
+      "source": "cache",
+      "ms": 0
+    },
+    {
+      "task": "encode",
+      "model": "intfloat/multilingual-e5-small",
+      "source": "cache",
+      "ms": 0
+    },
+    {
+      "task": "score",
+      "model": "jinaai/jina-reranker-v2-base-multilingual",
+      "source": "cache",
+      "ms": 0
+    },
+    {
+      "task": "encode",
+      "model": "intfloat/multilingual-e5-small",
+      "source": "cache",
+      "ms": 0
+    },
+    {
+      "task": "score",
+      "model": "jinaai/jina-reranker-v2-base-multilingual",
+      "source": "cache",
+      "ms": 0
+    },
+    {
+      "task": "encode",
+      "model": "intfloat/multilingual-e5-small",
+      "source": "cache",
+      "ms": 0
+    },
+    {
+      "task": "score",
+      "model": "jinaai/jina-reranker-v2-base-multilingual",
+      "source": "cache",
+      "ms": 0
+    },
+    {
+      "task": "classify",
+      "model": "knowledgator/opir-edge-multilang-v1.0",
+      "source": "cache",
+      "ms": 0
+    }
+  ]
+}

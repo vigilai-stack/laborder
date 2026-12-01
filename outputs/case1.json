@@ -1,0 +1,222 @@
+{
+  "case": "case1",
+  "inputs": [
+    {
+      "file": "inputs/case1_whatsapp_hinglish.txt",
+      "format": "whatsapp_text"
+    },
+    {
+      "file": "inputs/case1_upi_screenshot.png",
+      "format": "upi_screenshot",
+      "ocr": [
+        "Payment Successful",
+        "Rs 430",
+        "Paid to",
+        "SHREE GANESH DIAGNOSTICS",
+        "shreeganeshdiag@okaxis",
+        "From: Sunita Sharma",
+        "UPI Ref No: 433519870245",
+        "01 Dec 2026, 7:44 PM"
+      ]
+    }
+  ],
+  "patient": {
+    "name": "Sunita Sharma"
+  },
+  "test_mentions": [
+    "sugar fasting",
+    "thyroid test"
+  ],
+  "matches": [
+    {
+      "mention": "sugar fasting",
+      "status": "matched",
+      "margin": 0.218,
+      "chosen": {
+        "code": "LAB-FBS",
+        "name": "Fasting Blood Sugar (FBS)",
+        "price": 80,
+        "best_alias": "sugar fasting",
+        "embed_cosine": 0.939,
+        "rerank_score": 0.457,
+        "confidence": 0.698
+      },
+      "candidates": [
+        {
+          "code": "LAB-FBS",
+          "name": "Fasting Blood Sugar (FBS)",
+          "price": 80,
+          "best_alias": "sugar fasting",
+          "embed_cosine": 0.939,
+          "rerank_score": 0.457,
+          "confidence": 0.698
+        },
+        {
+          "code": "LAB-PPBS",
+          "name": "Post Prandial Blood Sugar (PPBS)",
+          "price": 80,
+          "best_alias": "sugar after food",
+          "embed_cosine": 0.863,
+          "rerank_score": 0.098,
+          "confidence": 0.48
+        },
+        {
+          "code": "LAB-HBA1C",
+          "name": "Glycated Haemoglobin (HbA1c)",
+          "price": 450,
+          "best_alias": "teen mahine ki sugar",
+          "embed_cosine": 0.846,
+          "rerank_score": 0.053,
+          "confidence": 0.45
+        }
+      ]
+    },
+    {
+      "mention": "thyroid test",
+      "status": "matched",
+      "margin": 0.115,
+      "chosen": {
+        "code": "LAB-TSH",
+        "name": "Thyroid Stimulating Hormone (TSH)",
+        "price": 350,
+        "best_alias": "thyroid test",
+        "embed_cosine": 0.926,
+        "rerank_score": 0.441,
+        "confidence": 0.684
+      },
+      "candidates": [
+        {
+          "code": "LAB-TSH",
+          "name": "Thyroid Stimulating Hormone (TSH)",
+          "price": 350,
+          "best_alias": "thyroid test",
+          "embed_cosine": 0.926,
+          "rerank_score": 0.441,
+          "confidence": 0.684
+        },
+        {
+          "code": "LAB-WIDAL",
+          "name": "Widal Test (Typhoid)",
+          "price": 250,
+          "best_alias": "typhoid test",
+          "embed_cosine": 0.872,
+          "rerank_score": 0.266,
+          "confidence": 0.569
+        },
+        {
+          "code": "LAB-T3T4",
+          "name": "Thyroid Profile (T3, T4, TSH)",
+          "price": 550,
+          "best_alias": "thyroid profile",
+          "embed_cosine": 0.869,
+          "rerank_score": 0.216,
+          "confidence": 0.543
+        }
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "code": "LAB-FBS",
+      "name": "Fasting Blood Sugar (FBS)",
+      "price": 80,
+      "confidence": 0.698
+    },
+    {
+      "code": "LAB-TSH",
+      "name": "Thyroid Stimulating Hormone (TSH)",
+      "price": 350,
+      "confidence": 0.684
+    }
+  ],
+  "total_inr": 430,
+  "slot": {
+    "date": "2026-12-02",
+    "requested": "08:30",
+    "time": "08:30"
+  },
+  "payment": {
+    "status": "received_pending_verification",
+    "expected": 430,
+    "amount": 430,
+    "upi_ref": "433519870245",
+    "paid_to": "shreeganeshdiag@okaxis"
+  },
+  "decision": {
+    "action": "accept",
+    "reason": "all tests matched to the rate card",
+    "booking_status": "booked"
+  },
+  "reply": {
+    "to": "patient",
+    "language": "hinglish",
+    "text": "Namaste Sunita Sharma, aapka test (Fasting Blood Sugar, Thyroid Stimulating Hormone) 2026-12-02 08:30 ke liye book hai. Total Rs 430. Payment mil gaya, dhanyavaad.",
+    "guard": {
+      "verdict": "hold_for_approval",
+      "rule_flags": [
+        "states_money"
+      ],
+      "sie_flags": [],
+      "notes": [],
+      "sie_scores": {
+        "promises refund or discount": 0.757,
+        "shares identity numbers": 0.144,
+        "gives medical advice or diagnosis": 0.053,
+        "safe booking or payment update": 0.046
+      },
+      "model": "knowledgator/opir-edge-multilang-v1.0"
+    },
+    "delivery": "queued_for_front_desk_approval"
+  },
+  "bill": "Shree Ganesh Diagnostics, Kanpur\nBILL CASE1-20261202\nPatient: Sunita Sharma\nCollection: 2026-12-02 08:30\n  LAB-FBS        Fasting Blood Sugar (FBS)                Rs     80\n  LAB-TSH        Thyroid Stimulating Hormone (TSH)        Rs    350\n  TOTAL                                                   Rs    430\nPayment: received_pending_verification  UPI ref: 433519870245\nPrep: 10-12 hours fasting\nStatus: booked (money confirmed by front desk before close)\n",
+  "sie_calls": [
+    {
+      "task": "ocr",
+      "model": "microsoft/Florence-2-base",
+      "source": "cache",
+      "ms": 0
+    },
+    {
+      "task": "extract",
+      "model": "urchade/gliner_multi-v2.1",
+      "source": "cache",
+      "ms": 0
+    },
+    {
+      "task": "encode",
+      "model": "intfloat/multilingual-e5-small",
+      "source": "cache",
+      "ms": 6
+    },
+    {
+      "task": "encode",
+      "model": "intfloat/multilingual-e5-small",
+      "source": "cache",
+      "ms": 0
+    },
+    {
+      "task": "score",
+      "model": "jinaai/jina-reranker-v2-base-multilingual",
+      "source": "cache",
+      "ms": 0
+    },
+    {
+      "task": "encode",
+      "model": "intfloat/multilingual-e5-small",
+      "source": "cache",
+      "ms": 0
+    },
+    {
+      "task": "score",
+      "model": "jinaai/jina-reranker-v2-base-multilingual",
+      "source": "cache",
+      "ms": 0
+    },
+    {
+      "task": "classify",
+      "model": "knowledgator/opir-edge-multilang-v1.0",
+      "source": "cache",
+      "ms": 0
+    }
+  ]
+}

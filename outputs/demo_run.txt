@@ -1,0 +1,45 @@
+
+=== case1: whatsapp_text + upi_screenshot | lang=hinglish
+patient: Sunita Sharma
+  'sugar fasting' -> matched: LAB-FBS Fasting Blood Sugar (FBS) conf=0.698 (cos 0.939, rerank 0.457)
+  'thyroid test' -> matched: LAB-TSH Thyroid Stimulating Hormone (TSH) conf=0.684 (cos 0.926, rerank 0.441)
+total: Rs 430 | slot 2026-12-02 08:30 | payment received_pending_verification
+DECIDE: ACCEPT -> booked (all tests matched to the rate card)
+reply [hold_for_approval -> queued_for_front_desk_approval]: Namaste Sunita Sharma, aapka test (Fasting Blood Sugar, Thyroid Stimulating Hormone) 2026-12-02 08:30 ke liye book hai. Total Rs 430. Payment mil gaya, dhanyavaad.
+SIE calls: 8 (classify, encode, extract, ocr, score)
+
+=== case2: prescription_photo | lang=en
+patient: Rajesh Kumar
+  'CBC' -> matched: LAB-CBC Complete Blood Count (CBC) conf=0.643 (cos 0.924, rerank 0.363)
+  'Lipid Profile' -> matched: LAB-LIPID Lipid Profile conf=0.836 (cos 0.946, rerank 0.727)
+  'HBa1c' -> matched: LAB-HBA1C Glycated Haemoglobin (HbA1c) conf=0.714 (cos 0.921, rerank 0.508)
+total: Rs 1350 | slot 2026-12-02 07:30 | payment not_received
+DECIDE: ACCEPT -> ready_for_approval (all tests matched to the rate card)
+reply [hold_for_approval -> queued_for_front_desk_approval]: Hello Rajesh Kumar, your tests (Complete Blood Count, Lipid Profile, Glycated Haemoglobin) are reserved for 2026-12-02 07:30. Total Rs 1350. Please pay by UPI to shreeganeshdiag@okaxis to confirm the booking.
+SIE calls: 8 (classify, encode, ocr, score)
+
+=== case3: voice_note | lang=hi
+patient: रामप्रसाद वर्मा
+  'खून की जांच' -> matched: LAB-CBC Complete Blood Count (CBC) conf=0.58 (cos 0.957, rerank 0.202)
+  'पेशाब की जांच' -> matched: LAB-URINE Urine Routine and Microscopy conf=0.688 (cos 0.954, rerank 0.422)
+total: Rs 450 | slot 2026-12-02 09:00 | payment not_received
+DECIDE: ACCEPT -> ready_for_approval (all tests matched to the rate card)
+reply [hold_for_approval -> queued_for_front_desk_approval]: नमस्ते रामप्रसाद वर्मा, आपकी जांच (Complete Blood Count, Urine Routine and Microscopy) 2026-12-02 09:00 के लिए रिज़र्व है। कुल राशि Rs 450। कृपया UPI shreeganeshdiag@okaxis पर भुगतान करें, भुगतान के बाद बुकिंग पक्की होगी।
+SIE calls: 6 (classify, encode, extract, score)
+
+=== case4: prescription_photo | lang=en
+patient: Meena Devi
+total: Rs 0 | slot 2026-12-02 07:30 | payment not_received
+DECIDE: ASK -> awaiting_patient (could not read the test names with enough confidence; asking the patient instead of guessing)
+reply [pass -> sent]: Hello Meena Devi, we could not read the test names on the prescription clearly. Please type the test names or send a clearer photo.
+SIE calls: 2 (classify, ocr)
+
+=== case5: whatsapp_text | lang=en
+patient: Arjun Mehta
+  'MRI brain' -> matched: RAD-MRI-BRAIN MRI Brain (Plain) conf=0.858 (cos 0.924, rerank 0.793)
+total: Rs 5500 | slot 2026-12-02 11:00 | payment not_received
+DECIDE: HOLD -> held_for_front_desk (rule: MRI Brain (Plain) needs a doctor's referral; held for the front desk)
+reply [pass -> sent]: Hello Arjun Mehta, MRI Brain needs a doctor's referral. Please send the referral slip and our front desk will call you to book it.
+SIE calls: 4 (classify, encode, extract, score)
+
+sent: 2  held for front-desk approval/blocked: 3

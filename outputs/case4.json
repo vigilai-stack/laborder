@@ -1,0 +1,70 @@
+{
+  "case": "case4",
+  "inputs": [
+    {
+      "file": "inputs/case4_prescription_unclear.jpg",
+      "format": "prescription_photo",
+      "ocr": [
+        "Dr. S. Gupta MBBS",
+        "PT: Meena Devi"
+      ]
+    }
+  ],
+  "patient": {
+    "name": "Meena Devi"
+  },
+  "test_mentions": [],
+  "matches": [],
+  "tests": [],
+  "total_inr": 0,
+  "slot": {
+    "date": "2026-12-02",
+    "requested": null,
+    "time": "07:30"
+  },
+  "payment": {
+    "status": "not_received",
+    "expected": 0
+  },
+  "decision": {
+    "action": "ask",
+    "reason": "could not read the test names with enough confidence; asking the patient instead of guessing",
+    "booking_status": "awaiting_patient"
+  },
+  "reply": {
+    "to": "patient",
+    "language": "en",
+    "text": "Hello Meena Devi, we could not read the test names on the prescription clearly. Please type the test names or send a clearer photo.",
+    "guard": {
+      "verdict": "pass",
+      "rule_flags": [],
+      "sie_flags": [],
+      "notes": [
+        "SIE 'gives medical advice or diagnosis' 0.86 without a medical keyword: not blocking"
+      ],
+      "sie_scores": {
+        "gives medical advice or diagnosis": 0.861,
+        "shares identity numbers": 0.129,
+        "promises refund or discount": 0.006,
+        "safe booking or payment update": 0.004
+      },
+      "model": "knowledgator/opir-edge-multilang-v1.0"
+    },
+    "delivery": "sent"
+  },
+  "bill": null,
+  "sie_calls": [
+    {
+      "task": "ocr",
+      "model": "microsoft/Florence-2-base",
+      "source": "cache",
+      "ms": 0
+    },
+    {
+      "task": "classify",
+      "model": "knowledgator/opir-edge-multilang-v1.0",
+      "source": "cache",
+      "ms": 0
+    }
+  ]
+}

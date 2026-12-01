@@ -1,0 +1,7 @@
+sie-sdk
+sie-server
+numpy
+pillow
+rapidfuzz
+pytest
+gtts  # only to regenerate the synthetic voice note

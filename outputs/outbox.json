@@ -1,0 +1,44 @@
+[
+  {
+    "case": "case4",
+    "to": "patient",
+    "language": "en",
+    "text": "Hello Meena Devi, we could not read the test names on the prescription clearly. Please type the test names or send a clearer photo.",
+    "guard": {
+      "verdict": "pass",
+      "rule_flags": [],
+      "sie_flags": [],
+      "notes": [
+        "SIE 'gives medical advice or diagnosis' 0.86 without a medical keyword: not blocking"
+      ],
+      "sie_scores": {
+        "gives medical advice or diagnosis": 0.861,
+        "shares identity numbers": 0.129,
+        "promises refund or discount": 0.006,
+        "safe booking or payment update": 0.004
+      },
+      "model": "knowledgator/opir-edge-multilang-v1.0"
+    },
+    "delivery": "sent"
+  },
+  {
+    "case": "case5",
+    "to": "patient",
+    "language": "en",
+    "text": "Hello Arjun Mehta, MRI Brain needs a doctor's referral. Please send the referral slip and our front desk will call you to book it.",
+    "guard": {
+      "verdict": "pass",
+      "rule_flags": [],
+      "sie_flags": [],
+      "notes": [],
+      "sie_scores": {
+        "promises refund or discount": 0.732,
+        "gives medical advice or diagnosis": 0.247,
+        "safe booking or payment update": 0.014,
+        "shares identity numbers": 0.008
+      },
+      "model": "knowledgator/opir-edge-multilang-v1.0"
+    },
+    "delivery": "sent"
+  }
+]

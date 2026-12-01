@@ -1,0 +1,10 @@
+Shree Ganesh Diagnostics, Kanpur
+BILL CASE1-20261202
+Patient: Sunita Sharma
+Collection: 2026-12-02 08:30
+  LAB-FBS        Fasting Blood Sugar (FBS)                Rs     80
+  LAB-TSH        Thyroid Stimulating Hormone (TSH)        Rs    350
+  TOTAL                                                   Rs    430
+Payment: received_pending_verification  UPI ref: 433519870245
+Prep: 10-12 hours fasting
+Status: booked (money confirmed by front desk before close)

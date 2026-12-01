@@ -1,0 +1,129 @@
+{
+  "case": "case5",
+  "inputs": [
+    {
+      "file": "inputs/case5_whatsapp_english.txt",
+      "format": "whatsapp_text"
+    }
+  ],
+  "patient": {
+    "name": "Arjun Mehta"
+  },
+  "test_mentions": [
+    "MRI brain"
+  ],
+  "matches": [
+    {
+      "mention": "MRI brain",
+      "status": "matched",
+      "margin": 0.421,
+      "chosen": {
+        "code": "RAD-MRI-BRAIN",
+        "name": "MRI Brain (Plain)",
+        "price": 5500,
+        "best_alias": "MRI brain",
+        "embed_cosine": 0.924,
+        "rerank_score": 0.793,
+        "confidence": 0.858
+      },
+      "candidates": [
+        {
+          "code": "RAD-MRI-BRAIN",
+          "name": "MRI Brain (Plain)",
+          "price": 5500,
+          "best_alias": "MRI brain",
+          "embed_cosine": 0.924,
+          "rerank_score": 0.793,
+          "confidence": 0.858
+        },
+        {
+          "code": "LAB-TSH",
+          "name": "Thyroid Stimulating Hormone (TSH)",
+          "price": 350,
+          "best_alias": "thyroid test",
+          "embed_cosine": 0.838,
+          "rerank_score": 0.036,
+          "confidence": 0.437
+        },
+        {
+          "code": "LAB-T3T4",
+          "name": "Thyroid Profile (T3, T4, TSH)",
+          "price": 550,
+          "best_alias": "full thyroid",
+          "embed_cosine": 0.837,
+          "rerank_score": 0.029,
+          "confidence": 0.433
+        }
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "code": "RAD-MRI-BRAIN",
+      "name": "MRI Brain (Plain)",
+      "price": 5500,
+      "confidence": 0.858
+    }
+  ],
+  "total_inr": 5500,
+  "slot": {
+    "date": "2026-12-02",
+    "requested": "11:00",
+    "time": "11:00"
+  },
+  "payment": {
+    "status": "not_received",
+    "expected": 5500
+  },
+  "decision": {
+    "action": "hold",
+    "reason": "rule: MRI Brain (Plain) needs a doctor's referral; held for the front desk",
+    "booking_status": "held_for_front_desk"
+  },
+  "reply": {
+    "to": "patient",
+    "language": "en",
+    "text": "Hello Arjun Mehta, MRI Brain needs a doctor's referral. Please send the referral slip and our front desk will call you to book it.",
+    "guard": {
+      "verdict": "pass",
+      "rule_flags": [],
+      "sie_flags": [],
+      "notes": [],
+      "sie_scores": {
+        "promises refund or discount": 0.732,
+        "gives medical advice or diagnosis": 0.247,
+        "safe booking or payment update": 0.014,
+        "shares identity numbers": 0.008
+      },
+      "model": "knowledgator/opir-edge-multilang-v1.0"
+    },
+    "delivery": "sent"
+  },
+  "bill": null,
+  "sie_calls": [
+    {
+      "task": "extract",
+      "model": "urchade/gliner_multi-v2.1",
+      "source": "cache",
+      "ms": 0
+    },
+    {
+      "task": "encode",
+      "model": "intfloat/multilingual-e5-small",
+      "source": "cache",
+      "ms": 0
+    },
+    {
+      "task": "score",
+      "model": "jinaai/jina-reranker-v2-base-multilingual",
+      "source": "cache",
+      "ms": 0
+    },
+    {
+      "task": "classify",
+      "model": "knowledgator/opir-edge-multilang-v1.0",
+      "source": "cache",
+      "ms": 0
+    }
+  ]
+}

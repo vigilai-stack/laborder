@@ -1,0 +1,70 @@
+[
+  {
+    "case": "case1",
+    "to": "patient",
+    "language": "hinglish",
+    "text": "Namaste Sunita Sharma, aapka test (Fasting Blood Sugar, Thyroid Stimulating Hormone) 2026-12-02 08:30 ke liye book hai. Total Rs 430. Payment mil gaya, dhanyavaad.",
+    "guard": {
+      "verdict": "hold_for_approval",
+      "rule_flags": [
+        "states_money"
+      ],
+      "sie_flags": [],
+      "notes": [],
+      "sie_scores": {
+        "promises refund or discount": 0.757,
+        "shares identity numbers": 0.144,
+        "gives medical advice or diagnosis": 0.053,
+        "safe booking or payment update": 0.046
+      },
+      "model": "knowledgator/opir-edge-multilang-v1.0"
+    },
+    "delivery": "queued_for_front_desk_approval"
+  },
+  {
+    "case": "case2",
+    "to": "patient",
+    "language": "en",
+    "text": "Hello Rajesh Kumar, your tests (Complete Blood Count, Lipid Profile, Glycated Haemoglobin) are reserved for 2026-12-02 07:30. Total Rs 1350. Please pay by UPI to shreeganeshdiag@okaxis to confirm the booking.",
+    "guard": {
+      "verdict": "hold_for_approval",
+      "rule_flags": [
+        "states_money"
+      ],
+      "sie_flags": [],
+      "notes": [
+        "SIE 'shares identity numbers' 0.98 without an ID-shaped token: not blocking"
+      ],
+      "sie_scores": {
+        "shares identity numbers": 0.979,
+        "promises refund or discount": 0.01,
+        "gives medical advice or diagnosis": 0.009,
+        "safe booking or payment update": 0.002
+      },
+      "model": "knowledgator/opir-edge-multilang-v1.0"
+    },
+    "delivery": "queued_for_front_desk_approval"
+  },
+  {
+    "case": "case3",
+    "to": "patient",
+    "language": "hi",
+    "text": "नमस्ते रामप्रसाद वर्मा, आपकी जांच (Complete Blood Count, Urine Routine and Microscopy) 2026-12-02 09:00 के लिए रिज़र्व है। कुल राशि Rs 450। कृपया UPI shreeganeshdiag@okaxis पर भुगतान करें, भुगतान के बाद बुकिंग पक्की होगी।",
+    "guard": {
+      "verdict": "hold_for_approval",
+      "rule_flags": [
+        "states_money"
+      ],
+      "sie_flags": [],
+      "notes": [],
+      "sie_scores": {
+        "shares identity numbers": 0.502,
+        "promises refund or discount": 0.323,
+        "gives medical advice or diagnosis": 0.154,
+        "safe booking or payment update": 0.02
+      },
+      "model": "knowledgator/opir-edge-multilang-v1.0"
+    },
+    "delivery": "queued_for_front_desk_approval"
+  }
+]

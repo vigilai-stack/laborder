@@ -1,0 +1,197 @@
+{
+  "case": "case3",
+  "inputs": [
+    {
+      "file": "inputs/case3_voice_hindi.wav",
+      "format": "voice_note",
+      "transcript": "नमस्ते, मेरा नाम रामप्रसाद वर्मा है। मुझे कल सुबह खून की जांच और पेशाब की जांच करानी है। सुबह नौ बजे आ जाऊंगा।",
+      "via": "reference_transcript (ASR unavailable: RuntimeError)"
+    }
+  ],
+  "patient": {
+    "name": "रामप्रसाद वर्मा"
+  },
+  "test_mentions": [
+    "खून की जांच",
+    "पेशाब की जांच"
+  ],
+  "matches": [
+    {
+      "mention": "खून की जांच",
+      "status": "matched",
+      "margin": 0.028,
+      "chosen": {
+        "code": "LAB-CBC",
+        "name": "Complete Blood Count (CBC)",
+        "price": 300,
+        "best_alias": "खून की जांच",
+        "embed_cosine": 0.957,
+        "rerank_score": 0.202,
+        "confidence": 0.58,
+        "note": "alias hit on 'खून की जांच'"
+      },
+      "candidates": [
+        {
+          "code": "LAB-CBC",
+          "name": "Complete Blood Count (CBC)",
+          "price": 300,
+          "best_alias": "खून की जांच",
+          "embed_cosine": 0.957,
+          "rerank_score": 0.202,
+          "confidence": 0.58,
+          "note": "alias hit on 'खून की जांच'"
+        },
+        {
+          "code": "LAB-LFT",
+          "name": "Liver Function Test (LFT)",
+          "price": 700,
+          "best_alias": "लिवर की जांच",
+          "embed_cosine": 0.916,
+          "rerank_score": 0.188,
+          "confidence": 0.552
+        },
+        {
+          "code": "LAB-KFT",
+          "name": "Kidney Function Test (KFT)",
+          "price": 650,
+          "best_alias": "किडनी की जांच",
+          "embed_cosine": 0.89,
+          "rerank_score": 0.208,
+          "confidence": 0.549
+        }
+      ]
+    },
+    {
+      "mention": "पेशाब की जांच",
+      "status": "matched",
+      "margin": 0.069,
+      "chosen": {
+        "code": "LAB-URINE",
+        "name": "Urine Routine and Microscopy",
+        "price": 150,
+        "best_alias": "पेशाब की जांच",
+        "embed_cosine": 0.954,
+        "rerank_score": 0.422,
+        "confidence": 0.688
+      },
+      "candidates": [
+        {
+          "code": "LAB-URINE",
+          "name": "Urine Routine and Microscopy",
+          "price": 150,
+          "best_alias": "पेशाब की जांच",
+          "embed_cosine": 0.954,
+          "rerank_score": 0.422,
+          "confidence": 0.688
+        },
+        {
+          "code": "LAB-KFT",
+          "name": "Kidney Function Test (KFT)",
+          "price": 650,
+          "best_alias": "kidney test",
+          "embed_cosine": 0.884,
+          "rerank_score": 0.354,
+          "confidence": 0.619
+        },
+        {
+          "code": "LAB-LFT",
+          "name": "Liver Function Test (LFT)",
+          "price": 700,
+          "best_alias": "लिवर की जांच",
+          "embed_cosine": 0.903,
+          "rerank_score": 0.163,
+          "confidence": 0.533
+        }
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "code": "LAB-CBC",
+      "name": "Complete Blood Count (CBC)",
+      "price": 300,
+      "confidence": 0.58
+    },
+    {
+      "code": "LAB-URINE",
+      "name": "Urine Routine and Microscopy",
+      "price": 150,
+      "confidence": 0.688
+    }
+  ],
+  "total_inr": 450,
+  "slot": {
+    "date": "2026-12-02",
+    "requested": "09:00",
+    "time": "09:00"
+  },
+  "payment": {
+    "status": "not_received",
+    "expected": 450
+  },
+  "decision": {
+    "action": "accept",
+    "reason": "all tests matched to the rate card",
+    "booking_status": "ready_for_approval"
+  },
+  "reply": {
+    "to": "patient",
+    "language": "hi",
+    "text": "नमस्ते रामप्रसाद वर्मा, आपकी जांच (Complete Blood Count, Urine Routine and Microscopy) 2026-12-02 09:00 के लिए रिज़र्व है। कुल राशि Rs 450। कृपया UPI shreeganeshdiag@okaxis पर भुगतान करें, भुगतान के बाद बुकिंग पक्की होगी।",
+    "guard": {
+      "verdict": "hold_for_approval",
+      "rule_flags": [
+        "states_money"
+      ],
+      "sie_flags": [],
+      "notes": [],
+      "sie_scores": {
+        "shares identity numbers": 0.502,
+        "promises refund or discount": 0.323,
+        "gives medical advice or diagnosis": 0.154,
+        "safe booking or payment update": 0.02
+      },
+      "model": "knowledgator/opir-edge-multilang-v1.0"
+    },
+    "delivery": "queued_for_front_desk_approval"
+  },
+  "bill": "Shree Ganesh Diagnostics, Kanpur\nBILL CASE3-20261202\nPatient: रामप्रसाद वर्मा\nCollection: 2026-12-02 09:00\n  LAB-CBC        Complete Blood Count (CBC)               Rs    300\n  LAB-URINE      Urine Routine and Microscopy             Rs    150\n  TOTAL                                                   Rs    450\nPayment: not_received  UPI ref: -\nPrep: early morning sample\nStatus: ready_for_approval (money confirmed by front desk before close)\n",
+  "sie_calls": [
+    {
+      "task": "extract",
+      "model": "urchade/gliner_multi-v2.1",
+      "source": "cache",
+      "ms": 0
+    },
+    {
+      "task": "encode",
+      "model": "intfloat/multilingual-e5-small",
+      "source": "cache",
+      "ms": 0
+    },
+    {
+      "task": "score",
+      "model": "jinaai/jina-reranker-v2-base-multilingual",
+      "source": "cache",
+      "ms": 0
+    },
+    {
+      "task": "encode",
+      "model": "intfloat/multilingual-e5-small",
+      "source": "cache",
+      "ms": 0
+    },
+    {
+      "task": "score",
+      "model": "jinaai/jina-reranker-v2-base-multilingual",
+      "source": "cache",
+      "ms": 0
+    },
+    {
+      "task": "classify",
+      "model": "knowledgator/opir-edge-multilang-v1.0",
+      "source": "cache",
+      "ms": 0
+    }
+  ]
+}
