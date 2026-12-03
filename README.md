@@ -1,11 +1,18 @@
 # LabOrder
 
-**Workflow:** Front desk of a diagnostic lab books tests from WhatsApp, voice notes and prescription photos.
-**Input:** Prescription photo, Hindi voice note, WhatsApp text, UPI screenshot.
-**Action:** The agent books the test, prices it from the rate card and sends the bill and payment link.
-**Proof:** Five demo cases show the booking, the bill and the JSON. Each case shows the test matched to its code and the price matched to the rate card.
+I built LabOrder for the front desk of a small diagnostic lab in India. Patients send tests as a WhatsApp message, a Hindi voice note or a photo of a prescription, and the desk has to read it, find the right tests, price them, book a collection slot and reply. LabOrder does that and keeps a person in charge of the money.
 
-Track 1 (Agentic Businesses in India) prototype for the Infer-a-Thon. All patients, prescriptions, payments and the lab are synthetic.
+**Input:** WhatsApp text (Hinglish, English), Hindi voice note, prescription photo, UPI payment screenshot.
+**Action:** It extracts the patient and tests, matches them to the lab's rate card with a confidence score, applies the lab's rules, prepares the booking and bill, and replies in the patient's language.
+**Proof:** Five demo cases, each with structured JSON, the reply and the guard verdict. See "Demo cases" below.
+
+Track 1 (Agentic Businesses in India) entry for the Infer-a-Thon. All patients, prescriptions, payments and the lab are synthetic. Built on the open-source SIE server, self-hosted on CPU.
+
+Superlinked has permission to republish this project as an example.
+
+## What already exists
+
+The closest product I found is Tata 1mg Labs. You can upload a prescription there, and a team calls you back to pick tests and a lab, or you search tests and book home collection yourself (https://www.1mg.com/labs). Healthians and Orange Health Labs are search-and-book apps. Those serve patients through a company's own catalogue and call-centre staff. LabOrder works at the small lab's own front desk: it reads the raw WhatsApp text, voice note, prescription photo and UPI screenshot, matches against that lab's own rate card and shows its confidence. It asks instead of guessing, holds referral-only tests by rule, checks every outgoing message with a guard model, and never sends a message that states money without front-desk approval.
 
 ## How it works
 
@@ -116,9 +123,10 @@ Prep: 10-12 hours fasting
 Status: booked (money confirmed by front desk before close)
 ```
 
-## Known gaps
+## Limitations
 
-* Voice note: the demo uses the reference transcript when the speech model is not loaded (the large speech model did not fit in memory on the build machine next to the other services). `outputs/case3.json` records which path was used. With ASR loaded on port 8081 the same code path transcribes the audio.
-* Replies come from per-language templates filled with the extracted fields; free-form translation is not wired in yet.
-* The voice-note audio was made with a text-to-speech tool from the reference text; images are drawn synthetically.
-* No real WhatsApp or UPI integration: inputs are files and the outbox is a JSON file.
+The voice note is a synthetic text-to-speech clip and the demo uses its reference transcript (the JSON labels this); replies are per-language templates; there is no real WhatsApp, UPI or lab-partner integration; data is synthetic.
+
+## License
+
+MIT. See LICENSE.
